@@ -28,9 +28,6 @@ int main()
     if(p==NULL||psi==NULL||arr == NULL)
     {
         printf("Memory Allocation Failed!");
-        free(p);
-        free_matrix(psi);
-        free_matrix(arr);
         return 1;
     }
 // Reading stacked pure state vectors |ψ_1>, |ψ_2>, ..., |ψ_n>
@@ -86,7 +83,6 @@ int main()
     if(rho==NULL)
     {
         printf("Memory Allocation Failed for Density Matrix!\n");
-        free_matrix(rho);
         free(p);
         free_matrix(psi);
         free_matrix(arr);
@@ -151,6 +147,10 @@ int main()
         free(p);
         free_matrix(psi);
         free_matrix(arr);
+        free_matrix(phi);
+        free_matrix(rho);
+        free_matrix(rho_bar);
+        free_matrix(eig_vals);
         return 1;
     }
     printf("\nEntropy = %lf\n", entropy);

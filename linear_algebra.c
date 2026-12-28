@@ -143,10 +143,10 @@ double complex* complex_conjugate(double complex* a,size_t rows,size_t columns)
 double complex* hermitian_conjugate(double complex* a,size_t rows,size_t columns)
 {
     if(a==NULL||rows==0 ||columns ==0) return NULL;
-    double complex* result = create_matrix(rows,columns);
-    if(result == NULL) return NULL;
-    result = complex_conjugate(a,rows,columns);
-    result = matrix_transpose(result,rows,columns);
+    double complex* conj_mat = complex_conjugate(a,rows,columns);
+    if(conj_mat == NULL) return NULL; 
+    double complex* result = matrix_transpose(conj_mat,rows,columns);
+    free_matrix(conj_mat);
     return result;
 }
 double complex* kronecker_delta(size_t rows,size_t columns)
@@ -368,8 +368,8 @@ double complex* matrix_rdecomposition(double complex*a, size_t rows, size_t colu
     double complex* V = (double complex*)calloc(rows,sizeof(double complex));
     if(R==NULL || V==NULL)
     {
-        free(R);
-        free(V);
+        free_matrix(R);
+        free_matrix(V);
         return NULL;
     }
     for(size_t i=0; i<rows;++i)
@@ -420,7 +420,7 @@ double complex* matrix_rdecomposition(double complex*a, size_t rows, size_t colu
             R[k*columns+j] -= 2 * V[k]*dot/factor; 
         }
     }
-    free(V);
+    free_matrix(V);
     return R;
 }
 double complex* matrix_qdecomposition(double complex*a, size_t rows, size_t columns)
@@ -431,8 +431,9 @@ double complex* matrix_qdecomposition(double complex*a, size_t rows, size_t colu
     double complex* V = (double complex*)calloc(rows,sizeof(double complex));
     if(R==NULL || V==NULL)
     {
-        free(R);
-        free(V);
+        free_matrix(Q);
+        free_matrix(R);
+        free_matrix(V);
         return NULL;
     }
     for(size_t i=0; i<rows;++i)
@@ -491,7 +492,7 @@ double complex* matrix_qdecomposition(double complex*a, size_t rows, size_t colu
         }
     }
     free_matrix(R);
-    free(V);
+    free_matrix(V);
     return Q;
 }
 double complex* matrix_eigenvalue(double complex* a, size_t rows, size_t columns, size_t max_loop, double tolerance)
