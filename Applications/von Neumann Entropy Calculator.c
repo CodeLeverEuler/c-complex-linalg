@@ -47,8 +47,10 @@ int main()
     double norm = matrix_frobenius_norm(psi,d,1);
     if(cabs(norm-sqrt(n))>1e-6)
        {
-         printf("\nEnter valid values!\n");
-         free_matrix(psi);
+        printf("\nEnter valid values!\n");
+        free(p);
+        free_matrix(psi);
+        free_matrix(arr);;
          return 1;
        } 
 // Reading classical mixing probabilities p_i and verify Σ p_i = 1
@@ -66,6 +68,8 @@ int main()
     {
         printf("Enter valid values!\n");
         free(p);
+        free_matrix(psi);
+        free_matrix(arr);
         return 1;
     }
 // Computing <ψ_i| (complex conjugate) and probability-weighted states p_i |ψ_i>
@@ -83,6 +87,9 @@ int main()
     {
         printf("Memory Allocation Failed for Density Matrix!\n");
         free_matrix(rho);
+        free(p);
+        free_matrix(psi);
+        free_matrix(arr);
         return 1;
     }
     for(size_t i = 0; i < row * row; ++i)
@@ -107,6 +114,9 @@ int main()
         {
             printf("Invalid Density Matrix!\n");
             free_matrix(rho);
+            free(p);
+            free_matrix(psi);
+            free_matrix(arr);
             return 1;
         }
     }
@@ -138,6 +148,9 @@ int main()
     if(entropy>log2(row))
     {
         printf("ERROR!");
+        free(p);
+        free_matrix(psi);
+        free_matrix(arr);
         return 1;
     }
     printf("\nEntropy = %lf\n", entropy);
